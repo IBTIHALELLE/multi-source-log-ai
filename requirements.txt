@@ -1,0 +1,28 @@
+
+# Data processing
+numpy
+pandas
+pyarrow
+
+# Machine Learning
+scikit-learn
+
+# Deep Learning - DistilBERT
+torch
+transformers
+datasets
+accelerate
+
+# Log parsing
+drain3
+
+# Visualisation
+matplotlib
+seaborn
+
+# Web application
+streamlit
+
+# Utilities
+joblib
+tqdm
