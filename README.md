@@ -1,123 +1,115 @@
-# Multi-Source Log AI
+7. Organisation et collaboration de l'équipe
 
-## Présentation du projet
+Le projet est réalisé par une équipe de cinq étudiants. Chaque membre dispose d'une branche GitHub dédiée pour développer et tester son travail indépendamment.
 
-**Analyse automatisée et classification des logs systèmes multi-sources par intelligence artificielle**
+Membre
 
-Projet académique réalisé par une équipe de 5 étudiants de l'ENSA Marrakech.
+Branche GitHub
 
-L'objectif est de développer un système capable d'analyser des journaux informatiques provenant de différentes sources et d'identifier les événements normaux et anormaux à l'aide de modèles d'intelligence artificielle.
+Responsabilité — Phase 2
 
-## 1. Technologies utilisées
+P1
 
-- **Langage :** Python
-- **Machine Learning :** scikit-learn, Logistic Regression
-- **Deep Learning :** PyTorch, Hugging Face Transformers, DistilBERT
-- **Prétraitement :** Pandas, NumPy, Drain3
-- **Environnement :** Google Colab
-- **Application web :** Streamlit
-- **Collaboration :** Git et GitHub
+p1
 
-## 2. Datasets étudiés
+Préparation du dataset HDFS et des sessions
 
-| Dataset | Utilisation envisagée |
-|---|---|
-| HDFS | Détection d'anomalies par session |
-| BGL | Classification d'événements |
-| Apache | Analyse et parsing des logs |
-| OpenSSH | Analyse de logs de sécurité |
+P2
 
-Les datasets seront validés avant leur utilisation dans l'entraînement.
+p2
 
-## 3. Organisation du repository
+Préparation et normalisation du dataset BGL
 
-- `docs/` : documentation et fiches d'étude.
-- `data/raw/` : données brutes.
-- `data/processed/` : données préparées.
-- `notebooks/` : notebooks d'exploration et d'expérimentation.
-- `src/preprocessing/` : nettoyage et parsing.
-- `src/training/` : entraînement des modèles.
-- `src/evaluation/` : évaluation des performances.
-- `models/` : références et configurations des modèles.
-- `app/` : interface Streamlit.
-- `results/` : graphiques et résultats.
+P3
 
-Les datasets volumineux et les poids des modèles ne sont pas destinés à être stockés directement dans GitHub.
+p3
 
-## 4. Installation de l'environnement
+Préparation des logs Apache et OpenSSH
 
-Pour travailler localement, cloner le repository :
+P4
 
-```bash
-git clone https://github.com/IBTIHALELLE/multi-source-log-ai.git
-cd multi-source-log-ai
-```
+p4
 
-L'accès au dépôt privé nécessite une autorisation GitHub.
+Parsing des logs avec Drain3
 
-Créer et activer un environnement Python virtuel, puis installer les dépendances :
+P5
 
-```bash
-python -m venv .venv
-```
+p5
 
-Sous Windows :
+Contrôle qualité des données et préparation des séparations
 
-```bash
-.venv\Scripts\activate
-```
+Règles de collaboration
 
-Sous Linux :
+La branche main contient la version commune et validée du projet.
 
-```bash
-source .venv/bin/activate
-```
+Chaque membre développe et teste son travail sur sa propre branche.
 
-Installer les bibliothèques :
+Les modifications sont intégrées à main à l'aide de Pull Requests.
 
-```bash
-python -m pip install -r requirements.txt
-```
+Les fichiers doivent respecter les conventions communes définies dans docs/data_schema.md après leur validation par l'équipe.
 
-Les versions seront stabilisées après les tests de compatibilité.
+Les datasets volumineux et les poids des modèles ne sont pas stockés directement dans le repository.
 
-## 5. Environnement Google Colab
+8. État d'avancement du projet
 
-Un premier notebook de validation est disponible :
+Phase 1 — Cadrage et préparation : terminée
 
-`notebooks/00_test_environment.ipynb`
+Les principales réalisations de cette phase sont :
 
-Il permet de vérifier :
+Étude des quatre sources de logs : HDFS, BGL, Apache et OpenSSH.
 
-- Les versions de Python et des bibliothèques.
-- La disponibilité d'un GPU CUDA.
-- Le chargement de DistilBERT.
-- L'exécution d'un premier passage du modèle sur un texte.
+Identification des structures, volumes et annotations disponibles.
 
-**Test réalisé :** le modèle DistilBERT pré-entraîné a été chargé et exécuté avec succès dans une session Google Colab disposant d'un GPU Tesla T4.
+Création des fiches documentaires des quatre datasets.
 
-Cela ne constitue pas encore un entraînement ni une évaluation de classification.
+Mise en place de l'architecture GitHub.
 
-La disponibilité des GPU dans Colab dépend des quotas et des ressources allouées.
+Configuration des dépendances Python.
 
-## 6. Méthodologie du projet
+Vérification de l'environnement Google Colab.
 
-1. Étudier et sélectionner les datasets.
-2. Nettoyer et préparer les logs.
-3. Construire les ensembles d'entraînement, validation et test.
-4. Entraîner Logistic Regression comme baseline.
-5. Effectuer le fine-tuning de DistilBERT.
-6. Comparer les modèles avec le F1-score, la précision et le rappel.
-7. Intégrer le modèle retenu dans une application Streamlit.
+Test de chargement et d'inférence du modèle DistilBERT pré-entraîné sur GPU.
 
-## 7. Collaboration
+Création des cinq branches de collaboration.
 
-Chaque membre travaille sur une branche dédiée à sa tâche.
+Phase 2 — Construction et préparation des datasets : en cours
 
-Les modifications sont proposées au repository commun à l'aide de Pull Requests, puis vérifiées avant intégration dans `main`.
+Les travaux de cette phase comprennent :
 
-## 8. État actuel
+Préparation des sessions HDFS et association des labels.
 
-**Phase en cours : préparation de l'environnement et étude des datasets.**
+Extraction, nettoyage et normalisation des logs BGL.
 
-Les modèles de classification n'ont pas encore été entraînés sur les datasets du projet.
+Préparation des fichiers Apache et OpenSSH.
+
+Expérimentation du parsing automatique avec Drain3.
+
+Définition du schéma commun des données.
+
+Contrôle des valeurs manquantes, des doublons et de la conformité des labels.
+
+Préparation des ensembles d'entraînement, de validation et de test, avec contrôle des risques de fuite de données.
+
+Premiers résultats :
+
+Un prototype de prétraitement BGL a été présenté sur un échantillon de 2 000 événements.
+
+Un premier script de validation de données a été testé avec succès sur un exemple fictif dans Google Colab.
+
+Ces premiers tests ne constituent pas encore une validation complète des datasets.
+
+Prochaines étapes
+
+Finaliser et vérifier les datasets préparés.
+
+Construire les ensembles train/validation/test.
+
+Entraîner une baseline TF-IDF + Logistic Regression.
+
+Réaliser le fine-tuning de DistilBERT.
+
+Évaluer et comparer les performances.
+
+Intégrer le modèle retenu dans une application Streamlit.
+
+Statut actuel : Phase 2 en cours. Aucun résultat de classification supervisée n'est encore validé.
