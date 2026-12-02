@@ -1,0 +1,108 @@
+template_id,template,count
+BGL_T5,generating core.<NUM>,721
+BGL_T71,iar <*> dear <*>,208
+BGL_T57,<NUM> floating point alignment exceptions,121
+BGL_T2,<NUM> double-hummer alignment exceptions,109
+BGL_T3,"CE sym <NUM>, at <HEX>, mask <HEX>",92
+BGL_T95,"<NUM> total interrupts. <NUM> critical input interrupts. <NUM> microseconds total spent on critical input interrupts, <NUM> microseconds max time in a critical input interrupt.",71
+BGL_T10,data TLB error interrupt,60
+BGL_T94,<NUM> microseconds spent in the rbs signal handler during <NUM> calls. <NUM> microseconds was the maximum time for a single instance of a correctable ddr.,51
+BGL_T1,instruction cache parity error corrected,42
+BGL_T62,"idoproxydb hit ASSERT condition: ASSERT expression=<NUM> Source file=idotransportmgr.cpp Source line=<NUM> Function=int IdoTransportMgr::SendPacket(IdoUdpMgr*, BglCtlPavTrace*)",35
+BGL_T12,data storage interrupt,30
+BGL_T70,ciod: generated <NUM> core files for program <*>,30
+BGL_T44,"ciod: Error loading <*> invalid or missing program image, No such file or directory",21
+BGL_T16,program interrupt: <*> <*>,21
+BGL_T13,instruction address: <HEX>,21
+BGL_T79,"ciod: Error loading <*> invalid or missing program image, Permission denied",19
+BGL_T9,"<NUM> ddr errors(s) detected and corrected on rank <NUM>, symbol <NUM>, bit <NUM>",18
+BGL_T8,ciod: LOGIN <*> failed: No such file or directory,18
+BGL_T67,"ciod: Error loading <*> invalid or missing program image, Exec format error",17
+BGL_T86,"ciod: Received signal <NUM>, code=<NUM>, errno=<NUM>, address=<HEX>",16
+BGL_T43,total of <NUM> ddr error(s) detected and corrected,13
+BGL_T90,"ciod: Error reading message prefix on CioStream socket to <IP>, <*> <*> <*> <*>",12
+BGL_T18,data store interrupt caused by <*>,10
+BGL_T61,Node card VPD check: <*> node in processor card slot <*> do not match. VPD ecid <*> found <*>,9
+BGL_T68,ciod: Error reading message prefix after LOAD_MESSAGE on CioStream socket to <IP>: Link has been severed,9
+BGL_T98,"Kernel detected <NUM> integer alignment exceptions (<NUM>) iar <HEX>, dear <HEX> (<NUM>) iar <HEX>, dear <HEX> (<NUM>) iar <HEX>, dear <HEX> (<NUM>) iar <HEX>, dear <HEX> (<NUM>) iar <HEX>, dear <HEX> (<NUM>) iar <HEX>, dear <HEX> (<NUM>) iar <HEX>, dear <HEX> (<NUM>) iar <HEX>, dear <HEX>",9
+BGL_T73,Lustre mount FAILED : <*> : point /p/gb1,9
+BGL_T14,data address: <HEX>,8
+BGL_T96,"<NUM> ddr error(s) detected and corrected on rank <NUM>, symbol <NUM> over <NUM> seconds",7
+BGL_T29,core configuration register: <HEX>,7
+BGL_T88,MACHINE CHECK DCR read timeout (mc=e08x iar <HEX> lr <HEX>),7
+BGL_T47,Node card is not fully functional,6
+BGL_T80,data cache search parity error detected. attempting to correct,6
+BGL_T49,Can not get assembly information for node card,6
+BGL_T69,rts: kernel terminated for reason <NUM>,6
+BGL_T17,exception syndrome register: <HEX>,6
+BGL_T28,data address space................<NUM>,5
+BGL_T25,floating pt ex mode <NUM> enable......<NUM>,5
+BGL_T23,auxiliary processor.........................<NUM>,5
+BGL_T63,Node card status: no ALERTs are active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD IS NOT ASSERTED. PGOOD ERROR LATCH IS ACTIVE. MPGOOD IS NOT OK. MPGOOD ERROR LATCH IS ACTIVE. The <NUM> volt rail is OK. The <NUM> volt rail is OK.,5
+BGL_T48,Ido chip status changed: <*> ip=<IP> v=<NUM> t=<NUM> status=M <*> <*> <NUM> <NUM>:<NUM>:<NUM> PDT <NUM>,5
+BGL_T82,"Error receiving packet on tree network, expecting type <NUM> instead of type <NUM> <*> <*> <NUM> <NUM>) <*> PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>",5
+BGL_T15,machine check: i-fetch......................<NUM>,5
+BGL_T99,total of <NUM> ddr error(s) detected and corrected over <NUM> seconds,4
+BGL_T20,machine state register: <HEX>,4
+BGL_T32,program interrupt: fp cr field .............<NUM>,4
+BGL_T22,floating point instr. enabled.....<NUM>,4
+BGL_T51,<NUM> torus receiver <*> input pipe error(s) (dcr <HEX>) detected and corrected,4
+BGL_T74,ciod: pollControlDescriptors: Detected the debugger died.,3
+BGL_T34,icache prefetch <*>,3
+BGL_T21,"problem state (<NUM>=sup,<NUM>=usr).......<NUM>",3
+BGL_T4,ciod: failed to read message prefix on control stream (CioStream socket to <IP>,3
+BGL_T84,"critical input interrupt (unit=<HEX> bit=<HEX>): warning for <*> <*> wire, suppressing further interrupts of same type",3
+BGL_T58,New ido chip inserted into the database: <*> ip=<IP> v=<NUM> t=<NUM>,3
+BGL_T66,<NUM> tree receiver <NUM> in re-synch state event(s) (dcr <HEX>) detected,3
+BGL_T45,ciod: Error creating node map from file <*> <*> <*> <*>,3
+BGL_T46,program interrupt,3
+BGL_T42,disable store gathering..................<NUM>,3
+BGL_T72,"NFS Mount failed on <*> slept <NUM> seconds, retrying (<NUM>)",2
+BGL_T93,<NUM> tree receiver <NUM> in re-synch state event(s) (dcr <HEX>) detected over <NUM> seconds,2
+BGL_T31,guaranteed instruction cache block touch.<NUM>,2
+BGL_T24,machine check enable..............<NUM>,2
+BGL_T27,byte ordering exception.....................<NUM>,2
+BGL_T19,store operation.............................<NUM>,2
+BGL_T40,debug wait enable.................<NUM>,2
+BGL_T85,<NUM> torus sender z- retransmission error(s) (dcr <HEX>) detected and corrected over <NUM> seconds,2
+BGL_T89,"ciod: Error reading message prefix on CioStream socket to <IP>, Connection timed out",2
+BGL_T6,force load/store alignment...............<NUM>,2
+BGL_T76,suppressing further interrupts of same type,2
+BGL_T53,rts panic! - stopping execution,2
+BGL_T50,ciod: Missing or invalid fields on line <NUM> of node map file <*>,2
+BGL_T78,critical input interrupt (unit=<HEX> bit=<HEX>): warning for torus <*> wire,2
+BGL_T87,Lustre mount FAILED : <*> : block_id : location,2
+BGL_T100,minus normalized number..................<NUM>,1
+BGL_T11,ciod: Message code <NUM> is not <NUM> or <NUM>,1
+BGL_T38,lr:00004ed0 cr:<NUM> xer:<NUM> ctr:<NUM>,1
+BGL_T39,rts internal error,1
+BGL_T36,critical input interrupt enable...<NUM>,1
+BGL_T37,special purpose registers:,1
+BGL_T35,wait state enable.................<NUM>,1
+BGL_T33,guaranteed data cache block touch........<NUM>,1
+BGL_T30,program interrupt: fp cr update.............<NUM>,1
+BGL_T26,debug interrupt enable............<NUM>,1
+BGL_T101,fraction rounded.........................<NUM>,1
+BGL_T102,size of scratchpad portion of L3.........<NUM> (0M),1
+BGL_T103,ciod: LOGIN chdir(/p/gb1/stella/RAPTOR/<NUM>) failed: Input/output error,1
+BGL_T104,<NUM> L3 EDRAM error(s) (dcr <HEX>) detected and corrected over <NUM> seconds,1
+BGL_T105,"ciod: Error loading /g/g24/buber/Yunsic/BlueGene/partad.develf/taddriver.<NUM>.exe: program image too big, <NUM> > <NUM>",1
+BGL_T106,fpr29=<HEX> ffffffff ffffffff ffffffff,1
+BGL_T107,Machine State Register: <HEX>,1
+BGL_T52,ciod: duplicate canonical-rank <NUM> to logical-rank <NUM> mapping at line <NUM> of node map file /p/gb2/pakin1/sweep3d-5x5x400-10mk-3mmi-1024pes-sweep/sweep.map,1
+BGL_T7,ciod: cpu <NUM> at treeaddr <NUM> sent unrecognized message <HEX>,1
+BGL_T65,rts tree/torus link training failed: wanted: B C X+ X- Y+ Y- Z+ Z- got: B C X- Y- Z+ Z-,1
+BGL_T64,"PrepareForService shutting down NodeCard(mLctn(R25-M1-N2), mCardSernum(203231503833343000000000594c31304b34333431303158), mLp(FF:F2:9F:<NUM>:CF:0F:<NUM>:0D:<NUM>:E9:<NUM>:F0), mIp(<IP>), mType(<NUM>)) as part of Service Action <NUM>",1
+BGL_T60,"Node card status: ALERT <NUM>, ALERT <NUM>, ALERT <NUM>, ALERT <NUM> is (are) active. Clock Mode is Low. Clock Select is Midplane. Phy JTAG Reset is asserted. ASIC JTAG Reset is not asserted. Temperature Mask is not active. No temperature error. Temperature Limit Error Latch is clear. PGOOD is asserted. PGOOD error latch is clear. MPGOOD is OK. MPGOOD error latch is clear. The <NUM> volt rail is OK. The <NUM> volt rail is OK.",1
+BGL_T59,NodeCard is not fully functional,1
+BGL_T56,"rts: kernel terminated for reason 1001rts: bad message header: invalid cpu, type=<NUM>, cpu=<NUM>, index=<NUM>, total=<NUM>",1
+BGL_T54,ciod: Error creating node map from file /home/pakin1/sweep3d-<NUM>.2b/results/random1-8x32x32x2.map: Permission denied,1
+BGL_T55,ciod: Z coordinate <NUM> exceeds physical dimension <NUM> at line <NUM> of node map file /p/gb2/pakin1/contention-32768cpes-torus/xyzt-1x1x32768x1.map,1
+BGL_T41,instruction address space.........<NUM>,1
+BGL_T81,shutdown complete,1
+BGL_T75,"ciod: In packet from node <NUM> (R62-M1-Nf-C:J03-U11), message code <NUM> is not <NUM> or <NUM> (softheader=003b005b <NUM> <NUM> <NUM>)",1
+BGL_T77,rts: bad message header: expecting type <NUM> instead of type <NUM> (softheader=00131db8 81aa0003 <NUM> <NUM>) PSR0=00001f01 PSR1=<NUM> PRXF=<NUM> PIXF=<NUM>,1
+BGL_T83,<NUM> L3 EDRAM error(s) (dcr <HEX>) detected and corrected,1
+BGL_T91,dbcr0=<HEX> dbsr=<HEX> ccr0=<HEX>,1
+BGL_T92,r24=<HEX> r25=<HEX> r26=<HEX> r27=<HEX>,1
+BGL_T97,"PrepareForService shutting down Node card(mLctn(R10-M1-N2), mCardSernum(203231503833343000000000594c31304b34323934303257), mLp(FF:F2:9F:<NUM>:E0:DA:<NUM>:0D:<NUM>:E9:1F:<NUM>), mIp(<IP>), mType(<NUM>)) as part of Service Action <NUM>",1
