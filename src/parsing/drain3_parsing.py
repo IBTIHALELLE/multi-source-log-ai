@@ -18,6 +18,10 @@ Deux modes :
       python drain3_parsing.py apply --input bgl_prepared.csv --output bgl_parsed.csv
       # HDFS (une ligne = une session) : indiquer le séparateur entre événements
       python drain3_parsing.py apply --input hdfs_prepared.csv --output hdfs_parsed.csv --event_sep " | "
+  splits  : version sans fuite pour l'entraînement (splits de P5)
+            apprend les templates sur train.csv, puis match() seul sur validation.csv / test.csv
+      python drain3_parsing.py splits --split_dir data/processed/splits/bgl --out_dir data/processed/parsed/bgl
+      python drain3_parsing.py splits --split_dir data/processed/splits/hdfs --out_dir data/processed/parsed/hdfs --event_sep " | "
 
 Colonnes ajoutées (les colonnes existantes sont conservées) :
   - logs événement  : template_id, template
@@ -238,6 +242,68 @@ def apply_to_prepared(input_path, output_path, event_sep=None, sim_th=None, dept
     print(f"-> {output_path}")
 
 
+UNKNOWN_ID = "UNK"  # template jamais vu pendant l'entraînement
+
+
+def _parse_texts(miner, texts, src_name, event_sep, learn):
+    """learn=True : add_log_message (apprend/maj les templates) -- train uniquement.
+    learn=False : match() seul, les templates ne sont pas modifiés -- validation/test."""
+    def one(msg):
+        if learn:
+            return f"{src_name}_T{miner.add_log_message(msg)['cluster_id']}"
+        c = miner.match(msg, full_search_strategy="fallback")
+        return f"{src_name}_T{c.cluster_id}" if c else f"{src_name}_{UNKNOWN_ID}"
+
+    if event_sep:   # une ligne = une session
+        seqs = [[one(e.strip()) for e in t.split(event_sep) if e.strip()] for t in texts]
+        return {"template_sequence": [" ".join(s) for s in seqs], "n_events": [len(s) for s in seqs]}
+    return {"template_id": [one(t) for t in texts]}
+
+
+def apply_to_splits(split_dir, out_dir, event_sep=None, sim_th=None, depth=None):
+    """Drain3 sans fuite : apprend les templates sur train.csv, puis match() seul
+    sur validation.csv et test.csv. Écrit les 3 fichiers avec les colonnes ajoutées."""
+    split_dir, out_dir = Path(split_dir), Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    read = lambda p: pd.read_csv(p, dtype={"group_id": str}, keep_default_na=False, na_values=[""])
+    train = read(split_dir / "train.csv")
+    check_schema(train, split_dir / "train.csv")
+    src_name = str(train["source"].dropna().iloc[0])
+    th, dp = BEST_PARAMS.get(src_name, (0.5, 4))
+    miner = build_miner(sim_th or th, depth or dp)
+
+    # 1) apprentissage sur le train
+    cols = _parse_texts(miner, train["text"].fillna("").astype(str), src_name, event_sep, learn=True)
+    # 2) templates figés : on ré-associe aussi le train aux templates finaux
+    frozen = {f"{src_name}_T{c.cluster_id}": c.get_template() for c in miner.drain.clusters}
+    n_tpl = len(frozen)
+    print(f"{src_name}: {n_tpl} templates appris sur train ({len(train)} lignes)")
+
+    for split in ["train", "validation", "test"]:
+        path = split_dir / f"{split}.csv"
+        if not path.exists():
+            print(f"  {split}.csv absent, ignoré")
+            continue
+        df = train if split == "train" else read(path)
+        check_schema(df, path)
+        if split != "train":
+            cols = _parse_texts(miner, df["text"].fillna("").astype(str), src_name, event_sep, learn=False)
+        for k, v in cols.items():
+            df[k] = v
+        if "template_id" in df:
+            df["template"] = df["template_id"].map(frozen).fillna("<UNKNOWN>")
+            unk = (df["template_id"].str.endswith(UNKNOWN_ID)).mean()
+        else:
+            ids = " ".join(df["template_sequence"]).split()
+            unk = sum(i.endswith(UNKNOWN_ID) for i in ids) / max(len(ids), 1)
+        df.to_csv(out_dir / f"{split}.csv", index=False)
+        print(f"  {split}: {len(df)} lignes, {unk:.2%} d'événements inconnus -> {out_dir / f'{split}.csv'}")
+
+    assert len(miner.drain.clusters) == n_tpl, "les templates ont changé pendant validation/test"
+    pd.DataFrame(sorted(frozen.items()), columns=["template_id", "template"]).to_csv(
+        out_dir / "templates_train.csv", index=False)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="mode", required=True)
@@ -251,8 +317,17 @@ def main():
     a.add_argument("--event_sep", default=None, help="séparateur d'événements si une ligne = une session (HDFS)")
     a.add_argument("--sim_th", type=float, default=None)
     a.add_argument("--depth", type=int, default=None)
+    s = sub.add_parser("splits", help="Drain3 sans fuite : apprend sur train, match sur validation/test")
+    s.add_argument("--split_dir", required=True, help="dossier contenant train.csv, validation.csv, test.csv")
+    s.add_argument("--out_dir", required=True)
+    s.add_argument("--event_sep", default=None, help="séparateur d'événements si une ligne = une session (HDFS)")
+    s.add_argument("--sim_th", type=float, default=None)
+    s.add_argument("--depth", type=int, default=None)
     args = ap.parse_args()
 
+    if args.mode == "splits":
+        apply_to_splits(args.split_dir, args.out_dir, args.event_sep, args.sim_th, args.depth)
+        return
     if args.mode == "apply":
         apply_to_prepared(args.input, args.output, args.event_sep, args.sim_th, args.depth)
         return
