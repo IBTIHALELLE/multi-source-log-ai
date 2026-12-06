@@ -28,7 +28,7 @@ def read_openssh(path):
                 bad += 1
                 continue
             rows.append({
-                "source": "openssh",
+                "source": "OpenSSH",
                 "text": normalize(m["msg"]),
                 "label": "",
                 "group_id": "",
@@ -48,7 +48,7 @@ def read_apache(path):
                 bad += 1
                 continue
             rows.append({
-                "source": "apache",
+                "source": "Apache",
                 "text": normalize(m["msg"]),
                 "label": "",
                 "group_id": "",
@@ -64,3 +64,4 @@ if __name__ == "__main__":
     df, bad = (read_openssh if kind == "openssh" else read_apache)(raw)
     df.to_csv(out, index=False)
     print(f"{kind}: {len(df)} lignes ecrites, {bad} lignes non parsees -> {out}")
+
