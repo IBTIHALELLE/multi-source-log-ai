@@ -1,0 +1,5 @@
+source,sim_th,depth,n_logs,n_templates_drain3,time_s,n_templates_ref,grouping_accuracy,template_accuracy
+HDFS,0.4,4,2000,16,0.056,14,0.9975,1.0
+BGL,0.4,5,2000,107,0.084,120,0.971,0.9085
+Apache,0.4,4,2000,6,0.051,6,1.0,0.6995
+OpenSSH,0.7,5,2000,25,0.089,27,0.9945,0.992
