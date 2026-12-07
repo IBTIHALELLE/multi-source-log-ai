@@ -46,7 +46,7 @@ c2.metric("Lignes affichees", f"{len(vue):,}")
 c3.metric("Labels renseignes", int(vue["label"].notna().sum()))
 
 st.subheader("Logs")
-st.dataframe(vue.head(1000), use_container_width=True)
+st.dataframe(vue.head(1000), width="stretch")
 
 st.subheader("Statistiques")
 g1, g2 = st.columns(2)
@@ -81,4 +81,4 @@ else:
 p1, p2 = st.columns(2)
 p1.metric("Predits anomalie (1)", int((echantillon["prediction"] == 1).sum()))
 p2.metric("Predits normal (0)", int((echantillon["prediction"] == 0).sum()))
-st.dataframe(echantillon[["text", "prediction"]], use_container_width=True)
+st.dataframe(echantillon[["text", "prediction"]], width="stretch")
