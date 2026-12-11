@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôles P5 après séparation train/validation/test (BGL ou HDFS).
 
-Exemple :
- python check_data_leakage.py --source BGL \
-   --train data/processed/splits/bgl/bgl_train.csv \
-   --validation data/processed/splits/bgl/bgl_validation.csv \
-   --test data/processed/splits/bgl/bgl_test.csv
-
-Les textes identiques entre ensembles sont signalés, sans être assimilés
-automatiquement à une fuite : les templates de logs sont naturellement répétés.
-Code retour 1 = erreur structurelle / fuite certaine d'identifiant ou d'ordre.
-"""
 import argparse
 import sys
 from pathlib import Path
