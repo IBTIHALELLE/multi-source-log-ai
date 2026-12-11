@@ -1,115 +1,162 @@
-7. Organisation et collaboration de l'équipe
 
-Le projet est réalisé par une équipe de cinq étudiants. Chaque membre dispose d'une branche GitHub dédiée pour développer et tester son travail indépendamment.
+# Analyse automatisée et classification des logs systèmes multi-sources par intelligence artificielle
 
-Membre
+**Projet du module Intelligence Artificielle et Big Data**  
+ENSA Marrakech — Filière RSSP  
+Année universitaire : 2026–2027
 
-Branche GitHub
+## Présentation du projet
 
-Responsabilité — Phase 2
+Ce projet vise à développer une solution d'analyse automatisée des journaux systèmes (logs) provenant de plusieurs environnements informatiques.
 
-P1
+L'objectif principal est de détecter et classifier les événements normaux et anormaux grâce à un modèle d'intelligence artificielle, tout en proposant une interface interactive pour explorer les données et visualiser les prédictions.
 
-p1
+## Rapport et présentation
 
-Préparation du dataset HDFS et des sessions
+Les livrables du projet sont disponibles dans le dossier `docs/` :
 
-P2
+- **Rapport final :** [`docs/rapport/`](docs/rapport/)
+- **Présentation de soutenance :** [`docs/presentation/`](docs/presentation/)
 
-p2
+Ces dossiers contiennent les documents remis dans le cadre du projet.
 
-Préparation et normalisation du dataset BGL
+## Architecture et fonctionnement
 
-P3
+Le projet suit les étapes suivantes :
 
-p3
+1. Préparation et nettoyage des fichiers de logs.
+2. Normalisation des données dans un format commun.
+3. Validation et contrôle de la qualité des données.
+4. Expérimentation de l'extraction de templates avec Drain3.
+5. Entraînement d'un modèle DistilBERT sur BGL et HDFS.
+6. Évaluation des performances du modèle.
+7. Intégration dans une application interactive Streamlit.
 
-Préparation des logs Apache et OpenSSH
+## Organisation du dépôt
 
-P4
+```text
+multi-source-log-ai/
+|
+|-- app/
+|   |-- streamlit_app_p5.py
+|
+|-- src/
+|   |-- preprocessing/
+|   |-- training/
+|
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|
+|-- models/
+|   |-- distilbert_multisource_v2/
+|
+|-- docs/
+|   |-- rapport/
+|   |-- presentation/
+|
+|-- README.md
+|-- .gitignore
+|-- .gitattributes
+```
 
-p4
+**Description des dossiers :**
 
-Parsing des logs avec Drain3
+- `app/` : application Streamlit et interface utilisateur.
+- `src/preprocessing/` : scripts de préparation, normalisation et validation.
+- `src/training/` : scripts associés à la préparation des données pour l'entraînement.
+- `data/` : emplacement des données brutes et préparées. Les datasets volumineux ne sont pas tous versionnés sur GitHub.
+- `models/` : modèle DistilBERT V2 et tokenizer sauvegardés.
+- `docs/rapport/` : rapport académique du projet.
+- `docs/presentation/` : présentation de soutenance.
 
-P5
+### Résultats de l'évaluation finale
 
-p5
+| Métrique | BGL | HDFS |
+|---|---|---|
+| Accuracy | 99,15 % | 99,55 % |
+| Précision (anomalie) | 100,00 % | 96,30 % |
+| Rappel (anomalie) | 86,82 % | 88,14 % |
+| F1-score (anomalie) | 92,95 % | 92,04 % |
 
-Contrôle qualité des données et préparation des séparations
+Ces résultats ont été obtenus sur deux échantillons réservés de 2 000 observations chacun. Ils ne garantissent pas les mêmes performances sur toutes les sources ou de nouvelles données.
 
-Règles de collaboration
+## Lancer l'application Streamlit
 
-La branche main contient la version commune et validée du projet.
+### 1. Cloner le dépôt
 
-Chaque membre développe et teste son travail sur sa propre branche.
+```bash
+git clone https://github.com/IBTIHALELLE/multi-source-log-ai.git
+cd multi-source-log-ai
+```
 
-Les modifications sont intégrées à main à l'aide de Pull Requests.
+### 2. Créer un environnement virtuel
 
-Les fichiers doivent respecter les conventions communes définies dans docs/data_schema.md après leur validation par l'équipe.
+```bash
+python -m venv .venv
+```
 
-Les datasets volumineux et les poids des modèles ne sont pas stockés directement dans le repository.
+Sous Windows PowerShell :
 
-8. État d'avancement du projet
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-Phase 1 — Cadrage et préparation : terminée
+### 3. Installer les dépendances
 
-Les principales réalisations de cette phase sont :
+Si le fichier `requirements.txt` est présent :
 
-Étude des quatre sources de logs : HDFS, BGL, Apache et OpenSSH.
+```bash
+python -m pip install -r requirements.txt
+```
 
-Identification des structures, volumes et annotations disponibles.
+### 4. Lancer Streamlit
 
-Création des fiches documentaires des quatre datasets.
+```bash
+python -m streamlit run app/streamlit_app_p5.py
+```
 
-Mise en place de l'architecture GitHub.
+L'application sera généralement accessible à :
 
-Configuration des dépendances Python.
+http://localhost:8501
 
-Vérification de l'environnement Google Colab.
+### 5. Tester le modèle
 
-Test de chargement et d'inférence du modèle DistilBERT pré-entraîné sur GPU.
+L'utilisateur peut :
 
-Création des cinq branches de collaboration.
+- Importer un fichier CSV préalablement préparé.
+- Sélectionner une source de journaux.
+- Explorer les observations.
+- Lancer les prédictions avec DistilBERT V2.
+- Consulter les événements prédits normaux ou anormaux.
+- Exporter les résultats.
 
-Phase 2 — Construction et préparation des datasets : en cours
+Le modèle sauvegardé dans `models/distilbert_multisource_v2/` est nécessaire pour effectuer les prédictions.
 
-Les travaux de cette phase comprennent :
+Les poids du modèle sont gérés avec Git LFS. Si nécessaire, exécuter :
 
-Préparation des sessions HDFS et association des labels.
+```bash
+git lfs pull
+```
 
-Extraction, nettoyage et normalisation des logs BGL.
+## Technologies utilisées
 
-Préparation des fichiers Apache et OpenSSH.
+Python, Pandas, Scikit-learn, PyTorch, Hugging Face Transformers, DistilBERT, Drain3, Google Colab, Streamlit, Git et GitHub.
 
-Expérimentation du parsing automatique avec Drain3.
+## Limites
 
-Définition du schéma commun des données.
+- Déséquilibre entre les événements normaux et anormaux.
+- Risques de répétition de messages similaires entre les ensembles.
+- Troncature possible des séquences dépassant 512 tokens.
+- Absence d'annotations d'anomalies vérifiées pour Apache et OpenSSH.
+- Prototype académique, non validé pour un déploiement en production.
 
-Contrôle des valeurs manquantes, des doublons et de la conformité des labels.
+## Équipe
 
-Préparation des ensembles d'entraînement, de validation et de test, avec contrôle des risques de fuite de données.
+Projet réalisé par :
 
-Premiers résultats :
-
-Un prototype de prétraitement BGL a été présenté sur un échantillon de 2 000 événements.
-
-Un premier script de validation de données a été testé avec succès sur un exemple fictif dans Google Colab.
-
-Ces premiers tests ne constituent pas encore une validation complète des datasets.
-
-Prochaines étapes
-
-Finaliser et vérifier les datasets préparés.
-
-Construire les ensembles train/validation/test.
-
-Entraîner une baseline TF-IDF + Logistic Regression.
-
-Réaliser le fine-tuning de DistilBERT.
-
-Évaluer et comparer les performances.
-
-Intégrer le modèle retenu dans une application Streamlit.
-
-Statut actuel : Phase 2 en cours. Aucun résultat de classification supervisée n'est encore validé.
+- EL ABBASSI Ibtihal
+- EL OUAHHABY Bouchra
+- MERINI Doha
+- SORKAH Rania
+- ZAKI Yasmina
